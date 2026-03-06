@@ -6,15 +6,17 @@ import type { AppDispatch, RootState } from "../../../app/store";
 
 export const DocumentsPage = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { items, loading, error } = useSelector((state: RootState) => state.documents);
+  const { items, loading, error } = useSelector(
+    (state: RootState) => state.documents,
+  );
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     dispatch(getMyDocuments());
   }, [dispatch]);
 
-  const filteredDocuments = items.filter(doc =>
-    doc.title.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredDocuments = items.filter((doc) =>
+    doc.title.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   return (
@@ -89,8 +91,7 @@ export const DocumentsPage = () => {
             <p className="mt-2 text-gray-500">
               {searchTerm
                 ? "Try adjusting your search terms"
-                : "Get started by creating your first document"
-              }
+                : "Get started by creating your first document"}
             </p>
           </div>
         ) : (

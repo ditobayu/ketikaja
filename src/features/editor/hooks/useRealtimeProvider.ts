@@ -1,18 +1,18 @@
 import { useEffect, useRef } from "react";
 import { WebsocketProvider } from "y-websocket";
 import * as Y from "yjs";
-import { useSelector } from "react-redux";
-import type { RootState } from "../../../app/store";
 
 // ⛔ JANGAN taruh path di sini
-const WS_SERVER = "wss://api-ketikaja.mrz.my.id";
+// const WS_SERVER = "wss://api-ketikaja.mrz.my.id";
+const WS_SERVER = "wss://ketikaja2.devarena.workers.dev";
 
 // ✅ SELURUH PATH JADI "ROOM"
-const GLOBAL_ROOM = "documents/live";
+// const GLOBAL_ROOM = "documents/live";
+const GLOBAL_ROOM = "editor/123";
 
 export const useRealtimeProvider = (ydoc: Y.Doc) => {
   const providerRef = useRef<WebsocketProvider | null>(null);
-  const user = useSelector((state: RootState) => state.auth.user);
+  // ...existing code...
 
   useEffect(() => {
     if (providerRef.current) return;
@@ -21,19 +21,14 @@ export const useRealtimeProvider = (ydoc: Y.Doc) => {
       connect: true,
     });
 
+    provider.on("status", (event: { status: string }) => {
+      console.log("status:", event.status);
+    });
     providerRef.current = provider;
-
-    // presence (optional)
-    if (user) {
-      provider.awareness.setLocalState({
-        name: user.username,
-        color: "#4f46e5",
-      });
-    }
 
     return () => {
       provider.destroy();
       providerRef.current = null;
     };
-  }, [ydoc, user]);
+  }, [ydoc]);
 };

@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import authReducer from "../features/auth/store/authSlice";
+// ...existing code...
 import documentsReducer from "../features/document/store/documentsSlice";
 
 const dummyReducer = (state = {}) => state;
@@ -7,7 +7,7 @@ const dummyReducer = (state = {}) => state;
 export const store = configureStore({
   reducer: {
     app: dummyReducer,
-    auth: authReducer, // 👈 WAJIB ADA
+    // ...existing code...
     documents: documentsReducer,
   },
 });

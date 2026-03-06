@@ -7,7 +7,7 @@ export const DocumentCard = ({ doc }: { doc: Document }) => {
       to={`/docs/${doc.id}`}
       className="group block overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-all duration-200 hover:shadow-lg hover:-translate-y-1"
     >
-      <div className="aspect-[4/3] overflow-hidden bg-gray-100">
+      <div className="aspect-4/3 overflow-hidden bg-gray-100">
         <img
           src={doc.previewUrl}
           alt={doc.title}

@@ -20,7 +20,7 @@ export const getMyDocuments = createAsyncThunk<
   void,
   { state: RootState }
 >("documents/getMyDocuments", async (_, { getState }) => {
-  const token = getState().auth.token;
+  // ...existing code...
   if (!token) throw new Error("No token");
 
   return fetchMyDocuments(token);

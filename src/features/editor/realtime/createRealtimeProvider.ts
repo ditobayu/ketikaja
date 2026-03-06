@@ -2,8 +2,9 @@ import * as Y from "yjs";
 
 export const createRealtimeProvider = (ydoc: Y.Doc, token?: string) => {
   const ws = new WebSocket(
-    "wss://api-ketikaja.mrz.my.id/documents/live",
-    token ? ["Bearer", token] : undefined
+    // "wss://api-ketikaja.mrz.my.id/documents/live",
+    "wss://ketikaja2.devarena.workers.dev/editor/123",
+    token ? ["Bearer", token] : undefined,
   );
 
   ws.binaryType = "arraybuffer";
